@@ -81,7 +81,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
 <p>This briefing was set up around what we thought you'd enjoy. Change anything you like, then press <strong>Save my choices</strong>. The buttons under each story also help: <em>More like this</em>, <em>Less</em> or <em>Not this topic</em>.</p>
 <div class="chips"><label class="chip"><input type="checkbox" id="t-0" value="World" checked> World</label><label class="chip"><input type="checkbox" id="t-1" value="South Africa &amp; Western Cape" checked> South Africa &amp; Western Cape</label><label class="chip"><input type="checkbox" id="t-2" value="Business &amp; markets" checked> Business &amp; markets</label><label class="chip"><input type="checkbox" id="t-3" value="Earth observation &amp; geospatial" checked> Earth observation &amp; geospatial</label><label class="chip"><input type="checkbox" id="t-4" value="Climate, weather &amp; water" checked> Climate, weather &amp; water</label><label class="chip"><input type="checkbox" id="t-5" value="Agriculture &amp; agritech" checked> Agriculture &amp; agritech</label><label class="chip"><input type="checkbox" id="t-6" value="Higher education &amp; research" checked> Higher education &amp; research</label><label class="chip"><input type="checkbox" id="t-7" value="Tech &amp; AI" checked> Tech &amp; AI</label><label class="chip"><input type="checkbox" id="t-8" value="Rugby &amp; cricket" checked> Rugby &amp; cricket</label></div>
 <div class="row"><label class="f">Home town for the weather<input id="town" type="text" value="Somerset West"></label>
-<label class="f">How much general world and South African news?<select id="world"><option>None</option><option>A little</option><option>Some</option><option selected>Plenty</option></select></label></div>
+<label class="f">How much general world and South African news?<select id="worldlevel"><option>None</option><option>A little</option><option>Some</option><option selected>Plenty</option></select></label></div>
 <label class="f">Anything else you'd like to see, or avoid?<textarea id="note" rows="3"></textarea></label>
 <a id="save" class="save" href="#">Save my choices</a>
 <p class="hint">Your choices are saved straight away. Changes show from the next morning's edition.</p>
@@ -112,7 +112,7 @@ for(const a of document.querySelectorAll('article[data-id]')){
 const save=document.getElementById('save');
 const upd=()=>{
   const topics=[...document.querySelectorAll('.chip input')].filter(i=>i.checked).map(i=>i.value).join(', ');
-  save.href=C.hook+'?'+q({type:'poll',t:C.t,topics,town:document.getElementById('town').value.slice(0,80),world:document.getElementById('world').value,ed:'daily',note:document.getElementById('note').value.slice(0,900)});
+  save.href=C.hook+'?'+q({type:'poll',t:C.t,topics,town:document.getElementById('town').value.slice(0,80),world:document.getElementById('worldlevel').value,ed:'daily',note:document.getElementById('note').value.slice(0,900)});
   save.target='_blank';save.rel='noopener';
 };
 save.addEventListener('click',ev=>{
