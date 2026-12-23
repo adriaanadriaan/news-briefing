@@ -32,6 +32,17 @@ nav a{text-decoration:none;flex:none;padding:6px 0}nav a:hover{color:var(--acc)}
 <nav><div class="scroll"><a href="#world">World</a><a href="#sa">South Africa</a><a href="#business">Business</a><a href="#eo">Earth observation</a><a href="#climate">Climate &amp; water</a><a href="#agri">Agriculture</a><a href="#research">Research</a><a href="#tech">Tech &amp; AI</a><a href="#sport">Rugby &amp; cricket</a><a href="#weather">Weather</a><a href="#tune">Tune</a></div></nav>
 <section class="welcome"><div class="wrap"><p>Your briefing now has feedback buttons: use More like this, Less or Not this topic under any story, and the Tune card at the bottom, and tomorrow&#x27;s edition will take them into account.</p></div></section>
 <style>
+#tipbox{background:light-dark(#fff8e6,#221d10);border-bottom:1px solid var(--rule)}#tipbox .wrap{padding-top:16px;padding-bottom:18px}
+.tiplabel{color:var(--acc);font-weight:600;font-size:.85em}.tip+.tip{border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+.tip h3{font-size:1.35em;margin:2px 0 6px}.tip p{margin:0 0 8px;max-width:70ch}
+.tgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px}
+.tg h4{margin:6px 0 4px;font-size:1em}.tg ol{margin:0;padding-left:1.3em}.tg li{margin:3px 0}
+.gotit{margin-top:10px;font:inherit;font-weight:600;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.gotit:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.again{font:inherit;font-size:.88em;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+</style>
+<section id="tipbox"><div class="wrap"><div class="tiplabel">Tip</div><article class="tip" data-tip="homescreen-1"><h3>Put your briefing on your phone&#x27;s home screen</h3><p>Add a shortcut once and your briefing opens with one tap, like an app.</p><div class="tgs"><div class="tg" data-os="ios"><h4>iPhone or iPad</h4><ol><li>Open your briefing link in Safari. If it opened inside WhatsApp or your email app, tap the compass or &#x27;Open in Safari&#x27; first.</li><li>Tap the Share button: the square with an arrow pointing up, at the bottom or top of the screen.</li><li>Scroll down and tap &#x27;Add to Home Screen&#x27;.</li><li>Tap &#x27;Add&#x27;. The shortcut appears on your home screen.</li></ol></div><div class="tg" data-os="android"><h4>Android phone</h4><ol><li>Open your briefing link in Chrome. If it opened inside another app, tap the three dots and choose &#x27;Open in Chrome&#x27;.</li><li>Tap the three dots at the top right.</li><li>Tap &#x27;Add to home screen&#x27; (on some phones it says &#x27;Install app&#x27;).</li><li>Tap &#x27;Add&#x27;. The shortcut appears on your home screen.</li></ol></div></div><button type="button" class="gotit">Got it</button></article></div></section>
+<style>
 #lead{padding:28px 0 32px;border-bottom:4px solid var(--ink)}
 .leadgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
 #lead article>h2{font-size:clamp(30px,4.4vw,48px);margin:8px 0 14px}#lead article>p{margin:0}
@@ -84,6 +95,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
 <label class="f">How much general world and South African news?<select id="worldlevel"><option>None</option><option>A little</option><option>Some</option><option selected>Plenty</option></select></label></div>
 <label class="f">Anything else you'd like to see, or avoid?<textarea id="note" rows="3"></textarea></label>
 <a id="save" class="save" href="#">Save my choices</a>
+<button type="button" class="again" id="tipsagain">Show the tips again</button>
 <p class="hint">Your choices are saved straight away. Changes show from the next morning's edition.</p>
 </details></div></section>
 <footer><div class="wrap">Compiled each morning by Claude from public news sources; summaries are paraphrased, so follow the links for the full reports. Next edition: tomorrow, 06:00.</div></footer>
@@ -120,6 +132,15 @@ save.addEventListener('click',ev=>{
   fetch(save.href,{mode:'no-cors'}).then(()=>{save.textContent='Saved, thank you'}).catch(()=>{save.textContent='Save my choices';window.open(save.href,'_blank')});
 });
 document.getElementById('tune').addEventListener('input',upd);document.getElementById('tune').addEventListener('change',upd);upd();
+const seen=k=>{try{return localStorage.getItem('tip-'+k)==='1'}catch(_){return false}};
+const tipsSec=document.getElementById('tipbox');
+const refreshTips=()=>{if(!tipsSec)return;let left=0;tipsSec.querySelectorAll('.tip').forEach(t=>{const hide=seen(t.dataset.tip);t.hidden=hide;if(!hide)left++});tipsSec.hidden=!left};
+document.querySelectorAll('.gotit').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('tip-'+b.closest('.tip').dataset.tip,'1')}catch(_){};b.closest('.tip').hidden=true;refreshTips()}));
+const again=document.getElementById('tipsagain');
+if(again)again.addEventListener('click',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('tip-')).forEach(k=>localStorage.removeItem(k))}catch(_){};refreshTips();if(tipsSec)tipsSec.scrollIntoView({behavior:'smooth'})});
+refreshTips();
+{const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'';
+if(os)document.querySelectorAll('.tg[data-os]').forEach(g=>{if(g.dataset.os&&g.dataset.os!==os)g.hidden=true})}
 const box=document.getElementById('tunebox');
 try{if(localStorage.getItem('tuneClosed')==='1')box.open=false}catch(_){}
 box.addEventListener('toggle',()=>{try{localStorage.setItem('tuneClosed',box.open?'0':'1')}catch(_){}});
