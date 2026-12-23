@@ -131,6 +131,8 @@ save.addEventListener('click',ev=>{
   if(!C.quiet)return;ev.preventDefault();save.textContent='Saving…';
   fetch(save.href,{mode:'no-cors'}).then(()=>{save.textContent='Saved, thank you'}).catch(()=>{save.textContent='Save my choices';window.open(save.href,'_blank')});
 });
+if(C.quiet){const pk='ping-'+C.d;let sent=false;try{sent=localStorage.getItem(pk)==='1'}catch(_){}
+  if(!sent)fetch(C.hook+'?'+q({type:'open',t:C.t,d:C.d,state:'active'}),{mode:'no-cors'}).then(()=>{try{localStorage.setItem(pk,'1')}catch(_){}}).catch(()=>{});}
 document.getElementById('tune').addEventListener('input',upd);document.getElementById('tune').addEventListener('change',upd);upd();
 const seen=k=>{try{return localStorage.getItem('tip-'+k)==='1'}catch(_){return false}};
 const tipsSec=document.getElementById('tipbox');

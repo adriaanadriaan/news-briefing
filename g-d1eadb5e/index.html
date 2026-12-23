@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
 <button type="button" class="again" id="tipsagain">Show the tips again</button>
 <p class="hint">Your choices are saved straight away. Changes show from the next morning's edition.</p>
 </details></div></section>
-<footer><div class="wrap">A gift from Adriaan. Compiled each morning by Claude from public news sources; summaries are paraphrased, so follow the links for the full reports. Next edition: tomorrow, 06:00.</div></footer>
+<footer><div class="wrap">A gift from Adriaan. Opening this page tells Adriaan it is still being read. Compiled each morning by Claude from public news sources; summaries are paraphrased, so follow the links for the full reports. Next edition: tomorrow, 06:00.</div></footer>
 <script>
 {
 const C={"hook": "https://script.google.com/macros/s/AKfycbyq3oUCh7trF-LraOM92aHNK3oGa2ptPHcLYdaXSDH5m6MQd1UmPPmB8lGw5btMceI/exec", "t": "8q_Y55ln", "d": "2026-12-23", "quiet": true};
@@ -131,6 +131,8 @@ save.addEventListener('click',ev=>{
   if(!C.quiet)return;ev.preventDefault();save.textContent='Saving…';
   fetch(save.href,{mode:'no-cors'}).then(()=>{save.textContent='Saved, thank you'}).catch(()=>{save.textContent='Save my choices';window.open(save.href,'_blank')});
 });
+if(C.quiet){const pk='ping-'+C.d;let sent=false;try{sent=localStorage.getItem(pk)==='1'}catch(_){}
+  if(!sent)fetch(C.hook+'?'+q({type:'open',t:C.t,d:C.d,state:'active'}),{mode:'no-cors'}).then(()=>{try{localStorage.setItem(pk,'1')}catch(_){}}).catch(()=>{});}
 document.getElementById('tune').addEventListener('input',upd);document.getElementById('tune').addEventListener('change',upd);upd();
 const seen=k=>{try{return localStorage.getItem('tip-'+k)==='1'}catch(_){return false}};
 const tipsSec=document.getElementById('tipbox');
