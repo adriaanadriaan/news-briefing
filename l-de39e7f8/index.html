@@ -103,6 +103,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
 <script>
 {
 const C={"hook": "https://script.google.com/macros/s/AKfycbyq3oUCh7trF-LraOM92aHNK3oGa2ptPHcLYdaXSDH5m6MQd1UmPPmB8lGw5btMceI/exec", "t": "wW1dvPoi", "d": "2026-12-26", "quiet": true};
+if(C.quiet){const sast=o=>new Intl.DateTimeFormat('en-CA',Object.assign({timeZone:'Africa/Johannesburg'},o)).format(new Date());const stale=()=>C.d<sast({})&&+sast({hour:'2-digit',hourCycle:'h23'})>=6;const fresh=()=>{if(!stale())return;const k='fresh-'+sast({});try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(_){}location.replace(location.pathname+'?d='+sast({}))};fresh();addEventListener('pageshow',fresh);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fresh()})}
 const q=o=>Object.entries(o).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
 const voted=(()=>{try{return JSON.parse(localStorage.getItem('votes')||'{}')}catch(_){return {}}})();
 const keep=()=>{try{localStorage.setItem('votes',JSON.stringify(voted))}catch(_){}};
